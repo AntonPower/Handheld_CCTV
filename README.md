@@ -179,4 +179,3 @@ Danach mit Strg+C beenden und mit `sudo systemctl start kamera` wieder starten.
 - **Display:** Bei schnellen Bewegungen kann das Bild auf dem Display kurz versetzt aussehen, weil die Übertragung über SPI etwa 0,15 Sekunden pro Bild braucht. Die Aufnahme ist davon nicht betroffen.
 - **Ton:** Der Eingang erwartet Line-Pegel. Ein Mikrofon braucht einen Vorverstärker. Ohne Audiogerät nimmt die App stumm auf.
 - **Stromversorgung:** Bei zu schwacher Powerbank oder dünnem Kabel meldet der Pi Unterspannung. Prüfen lässt sich das mit `vcgencmd get_throttled`.
-- **Ausschalten klappt nicht:** Kommt nach `YES` wieder die App, war beim Originalgerät wahrscheinlich die SD-Karte nicht mehr lesbar. `dmesg | grep mmc` zeigt dann Fehler.
