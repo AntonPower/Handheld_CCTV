@@ -188,11 +188,13 @@ def kachel_html(nr, sub, name):
     q = urllib.parse.quote(name)
     e = html.escape(name)
     video = sub == "videos"
-    link = f"/mp4/{q}" if video else f"/datei/fotos/{q}"
+    # Link und Name enden auf .mp4: manche Browser nehmen den Dateinamen aus dem Link
+    ziel = e[:-4] + ".mp4" if video else e
+    link = f"/mp4/{urllib.parse.quote(name[:-4])}.mp4" if video else f"/datei/fotos/{q}"
     datum = f"{e[10:12]}-{e[8:10]}-{e[6:8]} {e[13:15]}:{e[15:17]}"   # TT-MM-JJ HH:MM
     play = "<span class='osd play'>&#9654;</span>" if video else ""
     return (
-        f"<div class='kachel'><div class='bild'><a href='{link}' download>"
+        f"<div class='kachel'><div class='bild'><a href='{link}' download='{ziel}'>"
         f"<img loading='lazy' src='/vorschau/{sub}/{q}' alt=''>{play}</a>"
         f"<span class='osd nr'>{nr:03d}</span>"
         f"<span class='osd typ{' vid' if video else ''}'>{'VID' if video else 'IMG'}</span>"
@@ -293,7 +295,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(os.path.getsize(pfad)))
         if name:
             self.send_header("Content-Disposition",
-                             f"attachment; filename*=UTF-8''{urllib.parse.quote(name)}")
+                             f"attachment; filename=\"{urllib.parse.quote(name)}\"; "
+                             f"filename*=UTF-8''{urllib.parse.quote(name)}")
         self.end_headers()
         with open(pfad, "rb") as f:
             shutil.copyfileobj(f, self.wfile)
@@ -335,12 +338,13 @@ class Handler(BaseHTTPRequestHandler):
                 if vp:
                     return self.datei_senden(vp, "image/jpeg")
             if teile[0] == "mp4" and len(teile) == 2:
-                p = sicherer_pfad("videos", teile[1])
+                name = os.path.splitext(teile[1])[0]
+                p = sicherer_pfad("videos", name + ".mkv")
                 if p:
                     mp4 = als_mp4(p)
                     if mp4:
                         try:
-                            return self.datei_senden(mp4, "video/mp4", teile[1][:-4] + ".mp4")
+                            return self.datei_senden(mp4, "video/mp4", name + ".mp4")
                         finally:
                             os.remove(mp4)
             if pfad == "/zip":
