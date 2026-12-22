@@ -131,7 +131,7 @@ Das Installationsskript fasst die Einrichtung des Originalgeräts zusammen. Auf 
 
 6. Beim ersten Start die drei Kreuze auf dem Display genau antippen. Damit ist der Touch kalibriert.
 
-Auf dem Originalgerät stehen zusätzlich `arm_freq=700` und `dtparam=sd_overclock=25` in der `config.txt`. Das senkt den Stromverbrauch und den Takt der SD-Karte und war ein Versuch gegen Instabilität. Nötig ist es nicht.
+Auf dem Originalgerät stehen zusätzlich `arm_freq=700` und `dtparam=sd_overclock=25` in der `config.txt`. Das senkt den Stromverbrauch und den Takt der SD-Karte. Nötig ist es nicht.
 
 ## Bedienung
 
