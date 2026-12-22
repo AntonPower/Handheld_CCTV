@@ -46,14 +46,15 @@ Folgt. Fotos des Geräts kommen nach [docs/fotos](docs/fotos), Beispielaufnahmen
 | Bauteil | Verwendet | Hinweis |
 |---|---|---|
 | Rechner | Raspberry Pi 2 Model B Rev 1.1 | |
-| Kamera | Sanyo VCC-2912 | analoges PAL-Signal |
+| Kamera | Sanyo VCC-2912 | analoges PAL-Signal, 12 V |
 | USB-Grabber | EasyCAP mit Syntek STK1160 | USB-ID `05e1:0408`, Bild und Ton |
 | Display | Waveshare 3.5inch RPi LCD (A) V3 | ILI9486, Touch XPT2046, 480×320, über SPI |
 | WLAN | USB-Stick mit Realtek RTL8188CUS | USB-ID `0bda:8176`, kann Hotspot |
 | Speicher | microSD, 32 GB | |
 | Taster | einfacher Schließer | zwischen GPIO 21 und GND |
 | Aufnahme-LED | LED mit 330-Ω-Widerstand | an GPIO 20 |
-| Strom | Powerbank 5 V / 3 A | kurzes, dickes Kabel verwenden |
+| Strom | Powerbank 5 V / 3 A | versorgt Pi und Kamera, kurzes, dickes Kabel verwenden |
+| Spannungswandler | XL6009 Step-Up-Modul | macht aus den 5 V der Powerbank 12 V für die Kamera |
 | Gehäuse | 3D-gedruckt | siehe unten |
 
 ## Verdrahtung
@@ -65,10 +66,14 @@ Folgt. Fotos des Geräts kommen nach [docs/fotos](docs/fotos), Beispielaufnahmen
 | LED, langes Bein (+) | über 330 Ω an Pin 38 (GPIO 20) |
 | LED, kurzes Bein (−) | Pin 34 (GND) |
 | Display | auf die GPIO-Leiste gesteckt |
+| Powerbank, 5 V und GND | Eingang des XL6009 (IN+ und IN−) |
+| XL6009, Ausgang 12 V (OUT+ und OUT−) | Stromanschluss der Kamera |
 | Kamera, Videoausgang | gelbe Cinch-Buchse des Grabbers |
 | Tonquelle, Line-Pegel (optional) | rote oder weiße Cinch-Buchse des Grabbers |
 
 Der Taster braucht keinen Widerstand, der Pi schaltet seinen internen Pull-up ein.
+
+Den XL6009 vor dem Anschließen der Kamera mit einem Multimeter auf 12 V einstellen. Der Ausgang lässt sich am Modul verstellen und kann sonst zu hoch sein.
 
 Der Grabber wird extern mit 5 V versorgt. Dafür ist nur die 5-V-Ader seines USB-Kabels zum Pi getrennt, GND und Datenleitungen bleiben verbunden.
 
