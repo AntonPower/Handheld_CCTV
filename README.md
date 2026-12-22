@@ -7,7 +7,8 @@ Eine tragbare Überwachungskamera zum Fotografieren und Filmen im Look der 90er:
 ## Funktionen
 
 - Livebild mit Einblendungen wie bei einem alten Camcorder
-- Fotos und Videos per Touch oder Taster, eine LED leuchtet während der Aufnahme
+- Fotos und Videos per Touch oder Taster
+- Optional: Anschluss für eine Aufnahme-LED, die während der Aufnahme leuchtet (im Originalgerät nicht verbaut)
 - Videos mit Ton über den Audioeingang des Grabbers
 - Galerie mit Vorschaubildern, Wiedergabe und Löschen direkt am Gerät (Wiedergabe dort ohne Ton)
 - Webseite im Heimnetz zum Ansehen, Herunterladen (Videos als MP4, mehrere Dateien als ZIP) und Löschen
@@ -52,7 +53,7 @@ Folgt. Fotos des Geräts kommen nach [docs/fotos](docs/fotos), Beispielaufnahmen
 | WLAN | USB-Stick mit Realtek RTL8188CUS | USB-ID `0bda:8176`, kann Hotspot |
 | Speicher | microSD, 32 GB | |
 | Taster | einfacher Schließer | zwischen GPIO 21 und GND |
-| Aufnahme-LED | LED mit 330-Ω-Widerstand | an GPIO 20 |
+| Aufnahme-LED (optional) | nicht verbaut | nachrüstbar: LED mit 330-Ω-Widerstand an GPIO 20 |
 | Strom | Powerbank 5 V / 3 A | versorgt Pi und Kamera, kurzes, dickes Kabel verwenden |
 | Spannungswandler | XL6009 Step-Up-Modul | macht aus den 5 V der Powerbank 12 V für die Kamera |
 | Gehäuse | 3D-gedruckt | siehe unten |
@@ -63,8 +64,8 @@ Folgt. Fotos des Geräts kommen nach [docs/fotos](docs/fotos), Beispielaufnahmen
 |---|---|
 | Taster, Seite 1 | Pin 40 (GPIO 21) |
 | Taster, Seite 2 | Pin 39 (GND) |
-| LED, langes Bein (+) | über 330 Ω an Pin 38 (GPIO 20) |
-| LED, kurzes Bein (−) | Pin 34 (GND) |
+| LED (optional), langes Bein (+) | über 330 Ω an Pin 38 (GPIO 20) |
+| LED (optional), kurzes Bein (−) | Pin 34 (GND) |
 | Display | auf die GPIO-Leiste gesteckt |
 | Powerbank, 5 V und GND | Eingang des XL6009 (IN+ und IN−) |
 | XL6009, Ausgang 12 V (OUT+ und OUT−) | Stromanschluss der Kamera |
@@ -72,6 +73,8 @@ Folgt. Fotos des Geräts kommen nach [docs/fotos](docs/fotos), Beispielaufnahmen
 | Tonquelle, Line-Pegel (optional) | rote oder weiße Cinch-Buchse des Grabbers |
 
 Der Taster braucht keinen Widerstand, der Pi schaltet seinen internen Pull-up ein.
+
+Die Aufnahme-LED ist im Originalgerät nicht verbaut. Das Programm unterstützt sie bereits, sie lässt sich also ohne Änderung am Code nachrüsten. Ohne LED funktioniert alles genauso.
 
 Den XL6009 vor dem Anschließen der Kamera mit einem Multimeter auf 12 V einstellen. Der Ausgang lässt sich am Modul verstellen und kann sonst zu hoch sein.
 
