@@ -40,6 +40,7 @@ KALIB_DATEI = os.path.expanduser("~/cctv/touch.json")
 TASTER_GPIO = 21        # Pin 40, andere Seite an GND Pin 39
 LED_GPIO = 20           # Pin 38 -> 330 Ohm -> LED -> GND Pin 34
 BITRATE = 3000000
+TON_KANAL = 1            # Tonbuchse am Grabber: 0 = weiß (links), 1 = rot (rechts)
 VORSCHAU_FPS = 8
 
 W, H = 480, 320          # Display (Querformat)
@@ -308,12 +309,15 @@ def ton_geraet():
 
 
 def ton_zweig(geraet):
-    # Mono, damit der Ton auch mit nur einem Stecker (rot oder weiß) auf beiden Ohren kommt.
+    # Nur die benutzte Buchse aufnehmen: die offene andere bringt sonst Rauschen hinein.
+    # Eine Mono-Spur ist beim Abspielen auf beiden Seiten zu hören.
     # AAC, damit die MP4-Dateien der Webseite auch auf iPhone und Mac Ton haben (MP3 nicht).
+    links, rechts = ("1.0", "0.0") if TON_KANAL == 0 else ("0.0", "1.0")
     return (
-        f'alsasrc device="{geraet}" provide-clock=false ! '
+        f'alsasrc device="{geraet}" provide-clock=false ! audio/x-raw,rate=48000,channels=2 ! '
         "queue max-size-time=3000000000 max-size-buffers=0 max-size-bytes=0 ! "
-        "audioconvert ! audioresample ! audio/x-raw,rate=48000,channels=1 ! "
+        f'audioconvert mix-matrix="<<(float){links},(float){rechts}>>" ! '
+        "audioresample ! audio/x-raw,rate=48000,channels=1 ! "
         "voaacenc bitrate=96000 ! aacparse ! queue ! mux. "
     )
 

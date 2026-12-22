@@ -47,6 +47,8 @@ cat >> "$CFG" <<'CONF'
 dtparam=spi=on
 dtoverlay=waveshare35a,rotate=90
 disable_splash=1
+# Pin 37 (GPIO 26) dauerhaft 3,3 V: Strom für das Mikrofonmodul MAX9814
+gpio=26=op,dh
 # <<< handheld-cctv
 CONF
 cp -n "$CMD" "$CMD.orig" || true

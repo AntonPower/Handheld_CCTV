@@ -9,7 +9,7 @@ Eine tragbare Überwachungskamera zum Fotografieren und Filmen im Look der 90er:
 - Livebild mit Einblendungen wie bei einem alten Camcorder
 - Fotos und Videos per Touch oder Taster
 - Optional: Anschluss für eine Aufnahme-LED, die während der Aufnahme leuchtet (im Originalgerät nicht verbaut)
-- Videos mit Ton über den Audioeingang des Grabbers
+- Videos mit Ton über die rote Cinch-Buchse des Grabbers
 - Galerie mit Vorschaubildern, Wiedergabe und Löschen direkt am Gerät (Wiedergabe dort ohne Ton)
 - Webseite im Heimnetz zum Ansehen, Herunterladen (Videos als MP4, mehrere Dateien als ZIP) und Löschen
 - Eigener WLAN-Hotspot, wenn unterwegs kein bekanntes WLAN da ist
@@ -56,6 +56,8 @@ Folgt. Fotos des Geräts kommen nach [docs/fotos](docs/fotos), Beispielaufnahmen
 | Aufnahme-LED (optional) | nicht verbaut | nachrüstbar: LED mit 330-Ω-Widerstand an GPIO 20 |
 | Strom | Powerbank 5 V / 3 A | versorgt Pi und Kamera, kurzes, dickes Kabel verwenden |
 | Spannungswandler | XL6009 Step-Up-Modul | macht aus den 5 V der Powerbank 12 V für die Kamera |
+| Mikrofon | Modul mit MAX9814 | Verstärker ist eingebaut, wird noch angeschlossen |
+| Kondensator | Elko, 1 bis 10 µF | zwischen Mikrofonmodul und Grabber |
 | Gehäuse | 3D-gedruckt | siehe unten |
 
 ## Verdrahtung
@@ -70,11 +72,17 @@ Folgt. Fotos des Geräts kommen nach [docs/fotos](docs/fotos), Beispielaufnahmen
 | Powerbank, 5 V und GND | Eingang des XL6009 (IN+ und IN−) |
 | XL6009, Ausgang 12 V (OUT+ und OUT−) | Stromanschluss der Kamera |
 | Kamera, Videoausgang | gelbe Cinch-Buchse des Grabbers |
-| Tonquelle, Line-Pegel (optional) | rote oder weiße Cinch-Buchse des Grabbers |
+| Mikrofonmodul, VDD | Pin 37 (GPIO 26, liefert ab dem Start 3,3 V) |
+| Mikrofonmodul, GND | Pin 34 (GND) |
+| Mikrofonmodul, OUT | Pluspol des Elkos |
+| Elko, Minuspol | Mittelkontakt der roten Cinch-Buchse des Grabbers |
+| Rote Cinch-Buchse, Schirm | GND |
 
 Der Taster braucht keinen Widerstand, der Pi schaltet seinen internen Pull-up ein.
 
 Die Aufnahme-LED ist im Originalgerät nicht verbaut. Das Programm unterstützt sie bereits, sie lässt sich also ohne Änderung am Code nachrüsten. Ohne LED funktioniert alles genauso.
+
+Der Elko hält die Gleichspannung am Ausgang des Mikrofonmoduls (etwa 1,25 V) vom Grabber fern. Die Anschlüsse GAIN und AR des Moduls bleiben offen, die weiße Cinch-Buchse bleibt frei. An Pin 37 darf außer dem Modul nichts angeschlossen werden, denn ein GPIO-Pin liefert nur wenig Strom.
 
 Den XL6009 vor dem Anschließen der Kamera mit einem Multimeter auf 12 V einstellen. Der Ausgang lässt sich am Modul verstellen und kann sonst zu hoch sein.
 
@@ -177,5 +185,5 @@ Danach mit Strg+C beenden und mit `sudo systemctl start kamera` wieder starten.
 - **Treppen an Kanten:** Bei 720×288 und 360×288 lässt der Grabber ganze Zeilengruppen weg. Deshalb wird nur die Breite halbiert.
 - **Kammstreifen bei Bewegung:** PAL-Kameras senden zwei Halbbilder nacheinander. Die App nutzt nur eines davon. Gespeichert wird mit 360×288 Bildpunkten bei 25 Bildern pro Sekunde.
 - **Display:** Bei schnellen Bewegungen kann das Bild auf dem Display kurz versetzt aussehen, weil die Übertragung über SPI etwa 0,15 Sekunden pro Bild braucht. Die Aufnahme ist davon nicht betroffen.
-- **Ton:** Der Eingang erwartet Line-Pegel. Ein Mikrofon braucht einen Vorverstärker. Ohne Audiogerät nimmt die App stumm auf.
+- **Ton:** Der Eingang erwartet Line-Pegel, ein Mikrofon ohne Verstärker ist zu leise. Die App nimmt nur die rote Buchse auf, weil die offene weiße sonst Rauschen hineinbringt. Beim Abspielen ist der Ton auf beiden Seiten zu hören. Für die weiße Buchse in `kamera.py` den Wert `TON_KANAL` auf 0 setzen. Ohne Audiogerät nimmt die App stumm auf.
 - **Stromversorgung:** Bei zu schwacher Powerbank oder dünnem Kabel meldet der Pi Unterspannung. Prüfen lässt sich das mit `vcgencmd get_throttled`.
