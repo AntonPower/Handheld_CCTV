@@ -1,0 +1,18 @@
+[Unit]
+Description=Handheld-CCTV Kamera-App
+After=local-fs.target
+
+[Service]
+User=admin
+Group=admin
+SupplementaryGroups=video input gpio render
+WorkingDirectory=/home/admin/cctv
+Environment=PYTHONUNBUFFERED=1
+# Blinkenden Konsolen-Cursor auf dem Display aus (als root)
+ExecStartPre=+/bin/sh -c 'echo 0 > /sys/class/graphics/fbcon/cursor_blink || true'
+ExecStart=/usr/bin/python3 /home/admin/cctv/kamera.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+# Aufnahmen und gerätespezifische Dateien
+/aufnahmen/
+*.mkv
+touch.json
+__pycache__/
+*.pyc
+# Sicherungen
+*.bak
+*.vor-*
+# macOS und Netzlaufwerk
+.DS_Store
+._*
+.smbdelete*
+@eaDir/

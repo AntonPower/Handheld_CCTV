@@ -1,0 +1,11 @@
+[Unit]
+Description=Handheld-CCTV Hotspot, wenn kein WLAN verfuegbar
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/admin/cctv/hotspot.sh
+
+[Install]
+WantedBy=multi-user.target
