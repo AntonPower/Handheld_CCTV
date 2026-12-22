@@ -75,6 +75,8 @@ Der Taster braucht keinen Widerstand, der Pi schaltet seinen internen Pull-up ei
 
 Den XL6009 vor dem Anschließen der Kamera mit einem Multimeter auf 12 V einstellen. Der Ausgang lässt sich am Modul verstellen und kann sonst zu hoch sein.
 
+Der Wandler zieht aus der Powerbank etwa 2,5- bis 3-mal so viel Strom, wie die Kamera bei 12 V braucht. Er kann außerdem Störungen auf die 5-V-Leitung bringen. Meldet der Pi Unterspannung, hilft möglicherweise ein eigener Powerbank-Ausgang für den Wandler und ein Elko an dessen Eingang.
+
 Der Grabber wird extern mit 5 V versorgt. Dafür ist nur die 5-V-Ader seines USB-Kabels zum Pi getrennt, GND und Datenleitungen bleiben verbunden.
 
 ## 3D-Druck
